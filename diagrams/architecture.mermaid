@@ -1,0 +1,4 @@
+graph TD
+    Client[React Frontend] -->|REST API| Server[Express Backend]
+    Server -->|Prisma| DB[(Neon PostgreSQL)]
+    Server -->|Fetch| HF[Hugging Face API]

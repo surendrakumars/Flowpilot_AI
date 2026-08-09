@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: flowpilot
+    ports: ["5432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+  api:
+    build: ./apps/api
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/flowpilot?schema=public
+      JWT_ACCESS_SECRET: development-access-secret-change-me-123456
+      JWT_REFRESH_SECRET: development-refresh-secret-change-me-123456
+      CLIENT_URL: http://localhost:5173
+    ports: ["4000:4000"]
+    depends_on: [db]
+volumes: { postgres_data: {} }

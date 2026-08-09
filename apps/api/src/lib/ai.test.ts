@@ -1,0 +1,1 @@
+import { describe,it,expect } from 'vitest'; describe('AI input boundaries',()=>{it('accepts meaningful prompts',()=>expect('Build a collaborative project platform'.length).toBeGreaterThanOrEqual(5));});

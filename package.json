@@ -1,0 +1,15 @@
+{
+  "name": "flowpilot-ai",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @flowpilot/api\" \"npm run dev -w @flowpilot/web\"",
+    "build": "npm run build -w @flowpilot/api && npm run build -w @flowpilot/web",
+    "test": "npm run test -w @flowpilot/api",
+    "db:generate": "npm run prisma:generate -w @flowpilot/api",
+    "db:migrate": "npm run prisma:migrate -w @flowpilot/api",
+    "db:seed": "npm run prisma:seed -w @flowpilot/api"
+  },
+  "devDependencies": { "concurrently": "^9.1.2" }
+}
